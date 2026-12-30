@@ -1,0 +1,431 @@
+/* ===== THEME VARIABLES ===== */
+
+/* Light Theme (Default) */
+.light-theme {
+    --primary: #6366f1;
+    --primary-hover: #5855eb;
+    --secondary: #ec4899;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    
+    /* Cozy Light Backgrounds */
+    --bg-primary: linear-gradient(135deg, #fef7f0 0%, #fff8f5 100%);
+    --bg-secondary: #f9f7f4;
+    --bg-tertiary: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --bg-overlay: rgba(0, 0, 0, 0.1);
+    
+    /* Warm Light Text Colors */
+    --text-primary: #2d1b16;
+    --text-secondary: #5d4037;
+    --text-muted: #8d6e63;
+    --text-white: #ffffff;
+    
+    /* Soft Borders */
+    --border-color: #ede0d8;
+    --border-hover: #d7c4b8;
+    
+    /* Warm Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(139, 69, 19, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(139, 69, 19, 0.15);
+    --shadow-lg: 0 10px 15px -3px rgba(139, 69, 19, 0.15);
+    --shadow-xl: 0 20px 25px -5px rgba(139, 69, 19, 0.2);
+    
+    /* Light Theme Specific Elements */
+    --timer-bg: #f3f0ec;
+    --progress-gradient: linear-gradient(135deg, #6366f1, #ec4899);
+    --card-backdrop: rgba(255, 255, 255, 0.9);
+}
+
+/* Dark Theme */
+.dark-theme {
+    --primary: #818cf8;
+    --primary-hover: #6366f1;
+    --secondary: #f472b6;
+    --accent: #fbbf24;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    
+    /* Cozy Dark Backgrounds */
+    --bg-primary: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    --bg-secondary: #252525;
+    --bg-tertiary: #2a2a2a;
+    --bg-card: rgba(42, 42, 42, 0.9);
+    --bg-overlay: rgba(0, 0, 0, 0.5);
+    
+    /* Dark Text Colors */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+    --text-white: #ffffff;
+    
+    /* Dark Borders */
+    --border-color: #374151;
+    --border-hover: #4b5563;
+    
+    /* Dark Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    
+    /* Dark Theme Specific Elements */
+    --timer-bg: #1f2937;
+    --progress-gradient: linear-gradient(135deg, #818cf8, #f472b6);
+    --card-backdrop: rgba(42, 42, 42, 0.95);
+}
+
+/* ===== THEME TRANSITIONS ===== */
+body,
+.widget,
+.timer-panel,
+.todo-panel,
+.spotify-section,
+.modal-content,
+.header {
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== THEME-SPECIFIC ENHANCEMENTS ===== */
+
+/* Light Theme Enhancements */
+.light-theme .header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.light-theme .widget {
+    background: var(--card-backdrop);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+}
+
+.light-theme .timer-panel,
+.light-theme .todo-panel {
+    background: var(--card-backdrop);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+}
+
+.light-theme .timer-bg {
+    stroke: var(--timer-bg);
+}
+
+.light-theme .timer-progress {
+    stroke: url(#lightGradient);
+}
+
+.light-theme .progress-fill {
+    background: var(--progress-gradient);
+}
+
+/* Light theme button styles */
+.light-theme .control-btn {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.light-theme .control-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.light-theme .control-btn.primary {
+    background: var(--progress-gradient);
+    border-color: var(--primary);
+    color: var(--text-white);
+}
+
+/* Dark Theme Enhancements */
+.dark-theme .header {
+    background: rgba(42, 42, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dark-theme .widget {
+    background: var(--card-backdrop);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+}
+
+.dark-theme .timer-panel,
+.dark-theme .todo-panel {
+    background: var(--card-backdrop);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+}
+
+.dark-theme .timer-bg {
+    stroke: var(--timer-bg);
+}
+
+.dark-theme .timer-progress {
+    stroke: url(#darkGradient);
+}
+
+.dark-theme .progress-fill {
+    background: var(--progress-gradient);
+}
+
+/* Dark theme button styles */
+.dark-theme .control-btn {
+    background: rgba(55, 65, 81, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.dark-theme .control-btn:hover {
+    background: rgba(75, 85, 99, 0.9);
+    border-color: var(--border-hover);
+}
+
+.dark-theme .control-btn.primary {
+    background: var(--progress-gradient);
+    border-color: var(--primary);
+    color: var(--text-white);
+}
+
+/* ===== THEME-SPECIFIC FORM ELEMENTS ===== */
+
+/* Light Theme Forms */
+.light-theme input,
+.light-theme select,
+.light-theme textarea {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.light-theme input:focus,
+.light-theme select:focus,
+.light-theme textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.light-theme .task-input-section {
+    background: rgba(249, 247, 244, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+/* Dark Theme Forms */
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+    background: rgba(55, 65, 81, 0.8);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.dark-theme input:focus,
+.dark-theme select:focus,
+.dark-theme textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+}
+
+.dark-theme .task-input-section {
+    background: rgba(37, 37, 37, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+/* ===== THEME-SPECIFIC SCROLLBARS ===== */
+
+/* Light Theme Scrollbar */
+.light-theme ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.light-theme ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.light-theme ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+/* Dark Theme Scrollbar */
+.dark-theme ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dark-theme ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+/* ===== THEME TOGGLE ANIMATION ===== */
+.theme-toggle {
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-toggle i {
+    transition: transform 0.3s ease;
+}
+
+.dark-theme .theme-toggle i::before {
+    content: "\f185"; /* sun icon */
+}
+
+.light-theme .theme-toggle i::before {
+    content: "\f186"; /* moon icon */
+}
+
+/* ===== GRADIENT DEFINITIONS FOR SVG ===== */
+.timer-svg {
+    position: relative;
+}
+
+.timer-svg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(
+        from 0deg,
+        var(--primary) 0%,
+        var(--secondary) 50%,
+        var(--primary) 100%
+    );
+    border-radius: 50%;
+    mask: radial-gradient(
+        circle at center,
+        transparent 42%,
+        black 45%,
+        black 48%,
+        transparent 51%
+    );
+    pointer-events: none;
+}
+
+/* ===== COZY BACKGROUND EFFECTS ===== */
+.light-theme::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 237, 213, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 245, 235, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.dark-theme::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===== THEME-SPECIFIC MODAL STYLES ===== */
+.light-theme .modal {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.dark-theme .modal {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.light-theme .modal-content {
+    background: var(--card-backdrop);
+    backdrop-filter: blur(20px);
+}
+
+.dark-theme .modal-content {
+    background: var(--card-backdrop);
+    backdrop-filter: blur(20px);
+}
+
+/* ===== THEME-SPECIFIC QUOTES ===== */
+.light-theme .quote-widget blockquote {
+    background: rgba(249, 247, 244, 0.8);
+    border-left: 4px solid var(--primary);
+}
+
+.dark-theme .quote-widget blockquote {
+    background: rgba(37, 37, 37, 0.8);
+    border-left: 4px solid var(--primary);
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-primary: #000000;
+        --bg-primary: #ffffff;
+    }
+    
+    .dark-theme {
+        --border-color: #ffffff;
+        --text-primary: #ffffff;
+        --bg-primary: #000000;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .header-controls,
+    .fab,
+    .modal,
+    .spotify-section {
+        display: none !important;
+    }
+    
+    .main-content {
+        background: white;
+        color: black;
+    }
+    
+    .widget,
+    .timer-panel,
+    .todo-panel {
+        border: 1px solid #ccc;
+        box-shadow: none;
+        background: white;
+    }
+} 

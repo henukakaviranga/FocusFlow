@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow - Your Productivity Companion</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/components.css" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="light-theme">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-leaf"></i>
+          <h1>FocusFlow</h1>
+        </div>
+
+        <div class="header-controls">
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="settings-btn" id="settingsBtn">
+            <i class="fas fa-cog"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section class="dashboard">
+        <div class="dashboard-grid">
+          <!-- Daily Goals Widget -->
+          <div class="widget daily-goals">
+            <h3><i class="fas fa-target"></i> Daily Goals</h3>
+            <div class="goal-progress">
+              <div class="goal-item">
+                <span>Focus Sessions</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 60%"></div>
+                </div>
+                <span class="goal-count">3/5</span>
+              </div>
+              <div class="goal-item">
+                <span>Tasks Completed</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 40%"></div>
+                </div>
+                <span class="goal-count">2/5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Timer Widget -->
+          <div class="widget quick-timer">
+            <h3><i class="fas fa-clock"></i> Quick Start</h3>
+            <div class="quick-buttons">
+              <button class="quick-btn" data-time="25">25m Focus</button>
+              <button class="quick-btn" data-time="5">5m Break</button>
+              <button class="quick-btn" data-time="15">15m Deep Work</button>
+            </div>
+          </div>
+
+          <!-- Quote Widget -->
+          <div class="widget quote-widget">
+            <h3><i class="fas fa-quote-left"></i> Daily Inspiration</h3>
+            <blockquote id="dailyQuote">
+              <p>
+                "The way to get started is to quit talking and begin doing."
+              </p>
+              <footer>- Walt Disney</footer>
+            </blockquote>
+            <button class="refresh-quote" id="refreshQuote">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main App Layout -->
+      <section class="app-layout">
+        <!-- Left Panel - Timer -->
+        <div class="timer-panel">
+          <div class="timer-container">
+            <!-- Timer Display -->
+            <div class="timer-display">
+              <div class="timer-circle">
+                <svg class="timer-svg" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="45" class="timer-bg"></circle>
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="45"
+                    class="timer-progress"
+                    id="timerProgress"
+                  ></circle>
+                </svg>
+                <div class="timer-text">
+                  <div class="time-display" id="timeDisplay">25:00</div>
+                  <div class="timer-mode" id="timerMode">Focus Time</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timer Controls -->
+            <div class="timer-controls">
+              <button class="control-btn secondary" id="resetBtn">
+                <i class="fas fa-redo"></i>
+              </button>
+              <button class="control-btn primary" id="playPauseBtn">
+                <i class="fas fa-play"></i>
+              </button>
+              <button class="control-btn secondary" id="skipBtn">
+                <i class="fas fa-forward"></i>
+              </button>
+            </div>
+
+            <!-- Session Settings -->
+            <div class="session-settings">
+              <div class="setting-group">
+                <label>Focus Time</label>
+                <input
+                  type="number"
+                  id="focusTime"
+                  value="25"
+                  min="1"
+                  max="60"
+                />
+                <span>minutes</span>
+              </div>
+              <div class="setting-group">
+                <label>Break Time</label>
+                <input
+                  type="number"
+                  id="breakTime"
+                  value="5"
+                  min="1"
+                  max="30"
+                />
+                <span>minutes</span>
+              </div>
+              <div class="setting-group">
+                <label>Long Break</label>
+                <input
+                  type="number"
+                  id="longBreakTime"
+                  value="15"
+                  min="1"
+                  max="60"
+                />
+                <span>minutes</span>
+              </div>
+            </div>
+
+            <!-- Stopwatch Mode -->
+            <div class="stopwatch-section">
+              <h4>Manual Timer</h4>
+              <div class="stopwatch-display" id="stopwatchDisplay">
+                00:00:00
+              </div>
+              <div class="stopwatch-controls">
+                <button class="control-btn" id="stopwatchStart">
+                  <i class="fas fa-play"></i>
+                </button>
+                <button class="control-btn" id="stopwatchStop">
+                  <i class="fas fa-stop"></i>
+                </button>
+                <button class="control-btn" id="stopwatchReset">
+                  <i class="fas fa-redo"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel - Todo List -->
+        <div class="todo-panel">
+          <div class="todo-container">
+            <!-- Todo Header -->
+            <div class="todo-header">
+              <h2><i class="fas fa-tasks"></i> Tasks</h2>
+              <button class="add-task-btn" id="addTaskBtn">
+                <i class="fas fa-plus"></i> Add Task
+              </button>
+            </div>
+
+            <!-- Task Input -->
+            <div
+              class="task-input-section"
+              id="taskInputSection"
+              style="display: none"
+            >
+              <input
+                type="text"
+                id="taskInput"
+                placeholder="What needs to be done?"
+                maxlength="100"
+              />
+              <div class="task-options">
+                <select id="taskCategory">
+                  <option value="general">General</option>
+                  <option value="work">Work</option>
+                  <option value="personal">Personal</option>
+                  <option value="study">Study</option>
+                  <option value="health">Health</option>
+                </select>
+                <select id="taskPriority">
+                  <option value="low">Low Priority</option>
+                  <option value="medium">Medium Priority</option>
+                  <option value="high">High Priority</option>
+                </select>
+                <input type="date" id="taskDeadline" />
+              </div>
+              <div class="task-input-controls">
+                <button class="save-task-btn" id="saveTaskBtn">Save</button>
+                <button class="cancel-task-btn" id="cancelTaskBtn">
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <!-- Task Filters -->
+            <div class="task-filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="pending">Pending</button>
+              <button class="filter-btn" data-filter="completed">
+                Completed
+              </button>
+              <button class="filter-btn" data-filter="today">Today</button>
+            </div>
+
+            <!-- Task List -->
+            <div class="task-list" id="taskList">
+              <!-- Tasks will be dynamically generated here -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Session History Modal -->
+    <div class="modal" id="historyModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-history"></i> Session History</h3>
+          <button class="close-modal" id="closeHistoryModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="history-stats">
+            <div class="stat-item">
+              <span class="stat-number" id="totalSessions">0</span>
+              <span class="stat-label">Total Sessions</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="totalFocusTime">0h</span>
+              <span class="stat-label">Focus Time</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="completedTasks">0</span>
+              <span class="stat-label">Tasks Done</span>
+            </div>
+          </div>
+          <div class="history-list" id="historyList">
+            <!-- History items will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-cog"></i> Settings</h3>
+          <button class="close-modal" id="closeSettingsModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-section">
+            <h4>Notifications</h4>
+            <label class="switch">
+              <input type="checkbox" id="soundNotifications" checked />
+              <span class="slider"></span>
+              Sound Notifications
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="browserNotifications" />
+              <span class="slider"></span>
+              Browser Notifications
+            </label>
+          </div>
+          <div class="settings-section">
+            <h4>Goals</h4>
+            <div class="setting-group">
+              <label>Daily Focus Sessions</label>
+              <input
+                type="number"
+                id="dailySessionGoal"
+                value="5"
+                min="1"
+                max="20"
+              />
+            </div>
+            <div class="setting-group">
+              <label>Daily Task Goal</label>
+              <input
+                type="number"
+                id="dailyTaskGoal"
+                value="5"
+                min="1"
+                max="50"
+              />
+            </div>
+          </div>
+          <div class="settings-section">
+            <h4>Data</h4>
+            <button class="danger-btn" id="clearDataBtn">Clear All Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="historyFab">
+      <i class="fas fa-history"></i>
+    </button>
+
+    <!-- JavaScript Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/todo.js"></script>
+    <script src="js/spotify.js"></script>
+    <script src="js/widgets.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
